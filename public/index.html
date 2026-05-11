@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gastos Familiares</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            background:white;
+            width:420px;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.3);
+            text-align:center;
+        }
+
+        h1{
+            color:#1e3c72;
+            margin-bottom:20px;
+        }
+
+        .card{
+            background:#f4f4f4;
+            padding:15px;
+            margin:10px 0;
+            border-radius:10px;
+        }
+
+        .gasto{
+            font-size:18px;
+            margin:8px 0;
+        }
+
+        .total{
+            margin-top:20px;
+            font-size:24px;
+            color:green;
+            font-weight:bold;
+        }
+
+        .footer{
+            margin-top:20px;
+            color:gray;
+            font-size:14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>💰 Sistema de Gastos Familiares</h1>
+
+        <div class="card" id="lista-gastos">
+            Cargando gastos...
+        </div>
+
+        <div class="total" id="total"></div>
+
+        <div class="footer">
+            Sistema Web de Gastos Familiares
+        </div>
+
+    </div>
+
+    <script>
+        fetch('/api/gastos')
+            .then(response => response.json())
+            .then(data => {
+
+                const lista = document.getElementById('lista-gastos');
+                const total = document.getElementById('total');
+
+                lista.innerHTML = '';
+
+                data.gastos.forEach((gasto, index) => {
+
+                    lista.innerHTML += `
+                        <div class="gasto">
+                            Gasto ${index + 1}: S/. ${gasto}
+                        </div>
+                    `;
+                });
+
+                total.innerHTML = `Total: S/. ${data.total}`;
+            });
+    </script>
+
+</body>
+</html>
